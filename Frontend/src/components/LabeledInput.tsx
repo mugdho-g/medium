@@ -1,30 +1,23 @@
 import { ChangeEvent, memo } from "react";
 
+
 interface LabeledInputType {
   label: string;
   placeholder: string;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   type?: string;
 }
-const LabeledInput = ({
-  label,
-  placeholder,
-  onChange,
-  type,
-}: LabeledInputType) => {
+const LabeledInput = ({ label, onChange, placeholder, type = "text", id }: { label: string; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; placeholder: string; type?: string; id?: string }) => {
   return (
-    <div>
-      <label className="block mb-2 text-md pl-0 p-2 font-semibold text-black">
-        {label}
-      </label>
-
+    <div className="mb-4">
+      <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white" htmlFor={id}>{label}</label>
       <input
-        onChange={onChange}
-        type={type || "text"}
-        id="first_name"
+        id={id}
+        type={type}
         className="bg-gray-50 border border-gray-300  text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5  text-black "
         placeholder={placeholder}
         required
+        onChange={onChange}
       />
     </div>
   );

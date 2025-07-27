@@ -12,13 +12,13 @@ const Footer = () => {
           </span>
           <ul className="flex flex-wrap items-center mt-3 text-sm font-medium  text-white sm:mt-0 gap-8">
             <li>
-              <a href="https://twitter.com/Piyush5784" target="blank">
+              <a href="https://twitter.com/medium" target="blank">
                 <FaXTwitter fontSize={26} />
               </a>
             </li>
             <li>
               <a
-                href="https://www.linkedin.com/in/piyush-jha-a29619239/"
+                href="https://www.linkedin.com/in/medium"
                 target="blank"
               >
                 <FaLinkedin fontSize={26} />
@@ -31,7 +31,7 @@ const Footer = () => {
             {/* </li> */}
             <li>
               <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=piyushjha5668@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=medium@gmail.com"
                 target="blank"
               >
                 <BiLogoGmail fontSize={26} />

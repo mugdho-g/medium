@@ -9,7 +9,21 @@ const Auth = ({ type }: { type: "signup" | "signin" }) => {
         email: "",
         username: "",
         password: ""
-    })
+    });
+
+    const handleSubmit = async () => {
+        // Example: send postInputs to your backend API
+        // You may want to add validation here
+        const endpoint = type === "signin" ? "/api/signin" : "/api/signup";
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(postInputs)
+        });
+        const data = await response.json();
+        // Handle response (e.g., show error, redirect, etc.)
+        console.log("Error:", data.error ? data.error : data);
+    };
 
     return <div className="h-screen flex justify-center flex-col">
 
@@ -27,19 +41,25 @@ const Auth = ({ type }: { type: "signup" | "signin" }) => {
             </div>
 
             <div className="w-[50%] mt-2">
-                {type === "signup" ? <LabeledInput label="Username" placeholder="Piyush" onChange={(e) => setPostInputs(c => ({
+                {type === "signup" ? <LabeledInput label="Username" placeholder="Enter your username" onChange={(e) => setPostInputs(c => ({
                     ...c,
                     username: e.target.value
                 }))} /> : null}
-                <LabeledInput label="Email" placeholder="Piyush" onChange={(e) => setPostInputs(c => ({
+                <LabeledInput label="Email" placeholder="Enter your email" onChange={(e) => setPostInputs(c => ({
                     ...c,
                     email: e.target.value
                 }))} />
-                <LabeledInput label="Password" type="password" placeholder="Piyush" onChange={(e) => setPostInputs(c => ({
+                <LabeledInput label="Password" type="password" placeholder="Enter your password" onChange={(e) => setPostInputs(c => ({
                     ...c,
                     password: e.target.value
                 }))} />
-                <button type="button" className="text-white bg-gray-800 w-full mt-6 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700">{type === "signin" ? "Sign in" : "Sign up"}</button>
+                <button
+                    type="button"
+                    onClick={handleSubmit}
+                    className="text-white bg-gray-800 w-full mt-6 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
+                >
+                    {type === "signin" ? "Sign in" : "Sign up"}
+                </button>
 
 
             </div>

@@ -27,23 +27,39 @@ const Signup = () => {
       return toast.error("Please fill all inputs");
     }
     try {
-      const response = await toast.promise(
-        axios.post(`${BACKEND_URL}/api/v1/user/signup`, {
+      console.log("Signup payload:", {
+        username: postInputs.username,
+        password: postInputs.password,
+        name: postInputs.name,
+      });
+      const response = await fetch(`${BACKEND_URL}/api/v1/user/signup`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           username: postInputs.username,
           password: postInputs.password,
           name: postInputs.name,
         }),
-        {
-          loading: "Signing in...",
-          success: <b>Successfully signed in!</b>,
-          error: <b>Failed to sign in. Please check your credentials.</b>,
-        }
-      );
-      const jwt = await response.data.jwt;
+      });
+
+      let data;
+      try {
+        data = await response.json();
+      } catch (e) {
+        data = await response.text();
+        console.log("Non-JSON response:", data);
+      }
+
+      if (!response.ok) {
+        toast.error((data && data.error) || data || "Invalid inputs");
+        return;
+      }
+      const jwt = data.jwt;
       localStorage.setItem("authorization", "Bearer " + jwt);
       toast.success("Sign up success");
       navigate("/blogs");
-    } catch (error) {
+    } catch (error: any) {
+      console.log("Signup error:", error);
       toast.error("Invalid inputs");
     }
   }
@@ -73,8 +89,9 @@ const Signup = () => {
 
               <div className="w-[50%] mt-2">
                 <LabeledInput
+                  id="name"
                   label="Name"
-                  placeholder="Piyush"
+                  placeholder="Enter your name"
                   onChange={(e) =>
                     setPostInputs((c) => ({
                       ...c,
@@ -83,8 +100,9 @@ const Signup = () => {
                   }
                 />
                 <LabeledInput
+                  id="email"
                   label="Email"
-                  placeholder="Piyush"
+                  placeholder="Enter your email"
                   onChange={(e) =>
                     setPostInputs((c) => ({
                       ...c,
@@ -93,9 +111,10 @@ const Signup = () => {
                   }
                 />
                 <LabeledInput
+                  id="password"
                   label="Password"
                   type="password"
-                  placeholder="Piyush"
+                  placeholder="Enter your password"
                   onChange={(e) =>
                     setPostInputs((c) => ({
                       ...c,

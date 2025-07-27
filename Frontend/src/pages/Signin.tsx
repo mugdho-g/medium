@@ -24,6 +24,10 @@ const Signin = () => {
     }
 
     try {
+      console.log("Signin payload:", {
+        username: postInputs.username,
+        password: postInputs.password,
+      });
       const response = await toast.promise(
         axios.post(`${BACKEND_URL}/api/v1/user/signin`, {
           username: postInputs.username,
@@ -35,12 +39,18 @@ const Signin = () => {
           error: <b>Failed to sign in. Please check your credentials.</b>,
         }
       );
+      console.log("Signin response:", response.data);
       const jwt = await response.data.jwt;
       localStorage.setItem("authorization", "Bearer " + jwt);
       navigate("/blogs");
-    } catch (error) {
-      console.log(error);
-      toast.error("Invalid inputs");
+    } catch (error: any) {
+      if (error.response) {
+        console.log("Signin error response:", error.response.data);
+        toast.error(error.response.data.error || "Invalid inputs");
+      } else {
+        console.log("Signin error:", error);
+        toast.error("Invalid inputs");
+      }
     }
   }
 
@@ -96,7 +106,7 @@ const Signin = () => {
               <div className="w-[50%] mt-2">
                 <LabeledInput
                   label="Email"
-                  placeholder="Piyush"
+                  placeholder="Enter your email"
                   onChange={(e) =>
                     setPostInputs((c: any) => ({
                       ...c,
@@ -107,7 +117,7 @@ const Signin = () => {
                 <LabeledInput
                   label="Password"
                   type="password"
-                  placeholder="Piyush"
+                  placeholder="Enter your password"
                   onChange={(e) =>
                     setPostInputs((c: any) => ({
                       ...c,

@@ -6,11 +6,12 @@ const Home = () => {
   return (
     <>
       <HomeAppbar />
-      <div className=" border-black ">
-        <div className="ml-8 flex flex-col gap-10 pb-20">
+      <div className="flex flex-col md:flex-row border-black md:gap-x-6 ">
+        {/* Left: Intro content */}
+        <div className="ml-8 flex flex-col gap-10 pb-20 md:w-1/2">
           <div className="text-[70px] font-extrabold">Stay curious.</div>
           <p className="text-3xl">
-            Discover stories, thinking, and expertise <br /> from writers on any
+            Discover stories, thinking, and expertise  from writers on any
             topic.
           </p>
           <div>
@@ -19,6 +20,22 @@ const Home = () => {
                 Sign in
               </button>
             </Link>
+          </div>
+        </div>
+        {/* Right: Blog writing section */}
+        <div className="mt-12 mb-16 max-w-2xl md:w-1/2 ml-4 mr-4">
+          <label htmlFor="blog-content" className="text-2xl font-semibold mb-4 block">Write your blog</label>
+          <textarea
+            id="blog-content"
+            className="w-full h-60 p-4 border border-gray-300 rounded-xl resize-none text-lg focus:outline-none focus:ring-2 focus:ring-black mb-6 shadow"
+            placeholder="Start writing your blog here..."
+          />
+          <div className="flex justify-end">
+            <button
+              className="bg-black hover:bg-white border border-black hover:text-black text-white rounded-xl px-8 py-3 text-lg font-medium transition-colors duration-200"
+            >
+              Upload
+            </button>
           </div>
         </div>
       </div>
@@ -44,6 +61,7 @@ const Home = () => {
           ultimate destination for personal and professional development.
         </p>
       </div>
+
 
       <Footer />
     </>
