@@ -1,6 +1,5 @@
-import { Hono } from "hono";
-import { PrismaClient } from "@prisma/client/edge";
-import { withAccelerate } from "@prisma/extension-accelerate";
+import { Hono, Context } from "hono";
+import { PrismaClient } from "@prisma/client";
 import { sign, verify } from "hono/jwt";
 import { signinInput, signupInput } from "@100xdevs/medium-common";
 
@@ -11,10 +10,8 @@ export const userRouter = new Hono<{
   };
 }>();
 
-userRouter.post("/checkuser", async (c) => {
-  const prisma = new PrismaClient({
-    datasourceUrl: c.env.DATABASE_URL,
-  }).$extends(withAccelerate());
+userRouter.post("/checkuser", async (c: Context) => {
+  const prisma = new PrismaClient();
 
   const header: string = c.req.header("authorization") || "";
   const token = header.split(" ")[1];
@@ -39,10 +36,8 @@ userRouter.post("/checkuser", async (c) => {
   }
 });
 
-userRouter.post("/signup", async (c) => {
-  const prisma = new PrismaClient({
-    datasourceUrl: c.env.DATABASE_URL,
-  }).$extends(withAccelerate());
+userRouter.post("/signup", async (c: Context) => {
+  const prisma = new PrismaClient();
 
   const body = await c.req.json();
   const { success } = signupInput.safeParse(body);
@@ -71,10 +66,8 @@ userRouter.post("/signup", async (c) => {
   }
 });
 
-userRouter.post("/signin", async (c) => {
-  const prisma = new PrismaClient({
-    datasourceUrl: c.env.DATABASE_URL,
-  }).$extends(withAccelerate());
+userRouter.post("/signin", async (c: Context) => {
+  const prisma = new PrismaClient();
 
   const body = await c.req.json();
 
